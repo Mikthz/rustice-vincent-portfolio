@@ -1,0 +1,153 @@
+---
+const baseUrl = import.meta.env.BASE_URL;
+const resumes = [
+  {
+    title: "My Resume",
+    description: "A visually designed version for interviews.",
+    audience: "Portfolio & direct sharing",
+    href: `${baseUrl}documents/Rustice_Vincent_Caldeo_Stylized_Resume.pdf`,
+    filename: "Rustice_Vincent_Caldeo_Stylized_Resume.pdf",
+  },
+  {
+    title: "ATS-Friendly Resume",
+    description: "A clean, text-based version for online internship applications.",
+    audience: "Online applications",
+    href: `${baseUrl}documents/Rustice_Vincent_Caldeo_ATS_Resume.pdf`,
+    filename: "Rustice_Vincent_Caldeo_ATS_Resume.pdf",
+  },
+];
+---
+
+<section id="resume" class="section-block">
+  <div class="page-width">
+    <div class="resume-heading">
+      <div>
+        <p class="section-kicker">08 / Documents</p>
+        <h2 class="section-title">Resume</h2>
+        <p class="section-copy -mt-3 max-w-2xl">
+          Download my resumes here.
+        </p>
+      </div>
+    </div>
+
+    <div class="resume-grid">
+      {resumes.map((resume, index) => (
+        <article class="resume-card panel" data-reveal style={`--reveal-delay: ${index * 100}ms`}>
+          <div class="resume-card-top">
+            <span class="resume-file-icon" aria-hidden="true">PDF</span>
+            <span class="resume-audience">{resume.audience}</span>
+          </div>
+          <h3>{resume.title}</h3>
+          <p>{resume.description}</p>
+          <a
+            class="resume-download"
+            href={resume.href}
+            download={resume.filename}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Download PDF</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .resume-heading { margin-bottom: 2rem; }
+  .resume-heading .section-title { margin-bottom: 1.6rem; }
+
+  .resume-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .resume-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 1.45rem;
+    transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+  }
+
+  .resume-card:hover {
+    transform: translateY(-4px);
+    border-color: #a476ff66;
+    box-shadow: 0 18px 46px #0000002b;
+  }
+
+  .resume-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .resume-file-icon {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #a476ff55;
+    border-radius: .85rem;
+    background: #a476ff14;
+    color: #d5c0ff;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+  }
+
+  .resume-audience {
+    color: var(--muted);
+    font-size: .68rem;
+    text-align: right;
+  }
+
+  .resume-card h3 {
+    margin: 0;
+    color: var(--white);
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -.025em;
+  }
+
+  .resume-card p {
+    min-height: 3.4rem;
+    margin: .65rem 0 1.35rem;
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.7;
+  }
+
+  .resume-download {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: .7rem;
+    margin-top: auto;
+    border: 1px solid #a476ff70;
+    border-radius: 999px;
+    background: #a476ff16;
+    padding: .68rem 1rem;
+    color: #e4d8ff;
+    font-size: .78rem;
+    font-weight: 650;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+
+  .resume-download:hover {
+    transform: translateY(-2px);
+    border-color: #c6a9ff;
+    background: #a476ff2b;
+  }
+
+  @media (max-width: 640px) {
+    .resume-grid { grid-template-columns: 1fr; }
+    .resume-card p { min-height: 0; }
+  }
+</style>
